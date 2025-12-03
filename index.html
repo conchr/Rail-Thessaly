@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Η Σιδηροδρομική Κληρονομιά της Θεσσαλίας: Από το Μετρικό Δίκτυο (1884) στη Βιώσιμη Αξιοποίηση (2025)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1931 0%, #185adb 50%, #0a1931 100%);
+            color: #f1f1f1;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            padding-top: 120px; /* Χώρος για το header */
+        }
+        
+        /* Header */
+        .presentation-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: rgba(10, 25, 49, 0.95);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 2rem;
+            border-bottom: 3px solid #ffc947;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .header-title {
+            font-size: 1.4rem;
+            color: #ffc947;
+            font-weight: 700;
+            max-width: 70%;
+            line-height: 1.3;
+        }
+        
+        .municipality-text {
+            font-size: 0.9rem;
+            color: #a8d8ea;
+            font-weight: 600;
+            text-align: right;
+            letter-spacing: 1px;
+            background: rgba(24, 90, 219, 0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            border-left: 2px solid #ffc947;
+        }
+        
+        .header-subtitle {
+            font-size: 1rem;
+            color: #a8d8ea;
+            margin-top: 8px;
+            font-weight: 300;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255, 201, 71, 0.2);
+            width: 100%;
+        }
+        
+        .slide {
+            position: relative;
+            width: 100%;
+            min-height: calc(100vh - 120px);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            transition: opacity 0.8s ease-in-out;
+            opacity: 0;
+        }
+        
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .slide-content {
+            position: relative;
+            max-width: 1200px;
+            width: 90%;
+            padding: 2.5rem;
+            background: rgba(26, 42, 74, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border-left: 8px solid #ffc947;
+            border-top: 1px solid rgba(255, 201, 71, 0.2);
+        }
+        
+        .slide-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffc947;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 150px;
+            height: 5px;
+            background: #185adb;
+            border-radius: 5px;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.4rem;
+            color: #a8d8ea;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+        
+        .slide-text {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        
+        .highlight-box {
+            background: rgba(24, 90, 219, 0.15);
+            border-left: 5px solid #185adb;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .visual-material {
+            display: flex;
+            align-items: flex-start;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(255, 201, 71, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #ffc947;
+        }
+        
+        .visual-icon {
+            font-size: 1.8rem;
+            color: #ffc947;
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+        
+        .visual-text {
+            font-size: 1rem;
+            font-style: italic;
+            line-height: 1.5;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-btn {
+            background: rgba(24, 90, 219, 0.85);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(24, 90, 219, 1);
+            transform: scale(1.1);
+        }
+        
+        .slide-number {
+            position: fixed;
+            top: 130px;
+            left: 2rem;
+            z-index: 100;
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: #a8d8ea;
+            font-weight: 600;
+        }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #185adb;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            background: #0a1931;
+            padding: 1rem;
+            border-radius: 10px;
+            width: 18%;
+            text-align: center;
+            border: 2px solid #185adb;
+            z-index: 2;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #ffc947;
+            font-size: 1.3rem;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .three-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .proposal-card {
+            background: rgba(168, 216, 234, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-top: 4px solid #ffc947;
+        }
+        
+        .proposal-title {
+            color: #a8d8ea;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .station-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .station-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #185adb;
+        }
+        
+        .station-name {
+            font-weight: bold;
+            color: #ffc947;
+        }
+        
+        .historical-name {
+            font-style: italic;
+            color: #a8d8ea;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .slide-title {
+                font-size: 2.2rem;
+            }
+            
+            .header-title {
+                font-size: 1.2rem;
+            }
+            
+            .two-column, .three-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .station-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .presentation-header {
+                height: 100px;
+                padding: 10px 1rem;
+            }
+            
+            .presentation-container {
+                padding-top: 100px;
+            }
+            
+            .header-title {
+                font-size: 1rem;
+                max-width: 60%;
+            }
+            
+            .municipality-text {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+            
+            .header-subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .slide-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+            
+            .slide-title {
+                font-size: 1.8rem;
+            }
+            
+            .slide-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .slide-text {
+                font-size: 1rem;
+            }
+            
+            .timeline {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .timeline::before {
+                display: none;
+            }
+            
+            .timeline-item {
+                width: 100%;
+            }
+            
+            .slide-number {
+                top: 105px;
+                left: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .navigation {
+                bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .presentation-header {
+                height: 90px;
+            }
+            
+            .presentation-container {
+                padding-top: 90px;
+            }
+            
+            .header-main {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .header-title {
+                max-width: 100%;
+                font-size: 0.9rem;
+                margin-bottom: 5px;
+            }
+            
+            .municipality-text {
+                align-self: flex-end;
+                font-size: 0.65rem;
+                margin-top: -20px;
+            }
+            
+            .header-subtitle {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="presentation-header">
+        <div class="header-main">
+            <div class="header-title">
+                Η Σιδηροδρομική Κληρονομιά της Θεσσαλίας: Από το Μετρικό Δίκτυο (1884) στη Βιώσιμη Αξιοποίηση (2025)
+            </div>
+            <div class="municipality-text">
+                ΔΗΜΟΣ ΦΑΡΣΑΛΩΝ 2025
+            </div>
+        </div>
+        <div class="header-subtitle">
+            Η Γραμμή Παλαιοφάρσαλος – Βελεστίνο και η Ιστορία των Σιδηροδρόμων Θεσσαλίας
+        </div>
+    </header>
+
+    <div class="presentation-container">
+        <!-- Διαφάνεια 1: Εισαγωγή -->
+        <div class="slide active" id="slide1">
+            <div class="slide-content">
+                <h1 class="slide-title">Η Ξεχασμένη Ράγα: Μια Ιστορία 140 Ετών</h1>
+                <p class="slide-text">Η γραμμή Παλαιοφάρσαλος – Βελεστίνο (μετρικού εύρους, 1.00 μ.) ήταν τμήμα του πρώτου μεγάλου σιδηροδρομικού δικτύου στην Ελλάδα. Η λειτουργία της, που ξεκίνησε το 1884, έθεσε τις βάσεις για την οικονομική ανάπτυξη της Θεσσαλίας.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Ημερομηνία Διακοπής:</strong> Το τμήμα αυτό τέθηκε εκτός λειτουργίας το 1999.</p>
+                </div>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία του ανενεργού σιδηροδρομικού διαδρόμου καλυμμένου με χόρτα, συμβολίζοντας την εγκατάλειψη.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 2: Γεωπολιτική Απόφαση του 1881 -->
+        <div class="slide" id="slide2">
+            <div class="slide-content">
+                <h1 class="slide-title">Η Προσάρτηση της Θεσσαλίας και το Αναπτυξιακό Όραμα</h1>
+                <p class="slide-text"><strong>Πλαίσιο:</strong> Η κατασκευή των Σιδηροδρόμων Θεσσαλίας (ΣΘΣ) ξεκίνησε μετά την προσάρτηση της περιοχής (1881) για να ενσωματωθεί ο εύφορος Θεσσαλικός κάμπος στην εθνική οικονομία.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Χαρίλαος Τρικούπης:</strong> Ο Πρωθυπουργός Χαρίλαος Τρικούπης θεώρησε το δίκτυο κεντρικό πυλώνα του εκσυγχρονισμού, αποσκοπώντας στη σύνδεση της ενδοχώρας με το λιμάνι του Βόλου (Volos Gate System).</p>
+                </div>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-portrait"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Πορτρέτο του Χαρίλαου Τρικούπη και παλαιός χάρτης της Ελλάδας που δείχνει τα νέα σύνορα του 1881.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 3: Εβαρίστο ντε Κίρικο -->
+        <div class="slide" id="slide3">
+            <div class="slide-content">
+                <h1 class="slide-title">Ο Ιταλός Μηχανικός πίσω από τον Σχεδιασμό</h1>
+                <p class="slide-text"><strong>Επικεφαλής Έργου:</strong> Την κατασκευή ανέλαβε ο μεγαλοτραπεζίτης Θ. Μαυρογορδάτος, με υπεύθυνο μηχανικό τον Ιταλό Εβαρίστο ντε Κίρικο.</p>
+                
+                <p class="slide-text"><strong>Μουσειακή Κληρονομιά:</strong> Ο Ντε Κίρικο σχεδίασε τον εντυπωσιακό Σιδηροδρομικό Σταθμό του Βόλου, ο οποίος διασώθηκε από τους σεισμούς του 1955-56 και φιλοξενεί σήμερα το Σιδηροδρομικό Μουσείο Θεσσαλίας.</p>
+                
+                <p class="slide-text"><strong>Τεκμήρια:</strong> Στο Μουσείο φυλάσσονται σχέδια του Ντε Κίρικο, εκδοτήρια εισιτηρίων του 19ου αιώνα, και σπάνια κειμήλια.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-archway"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία του Σιδηροδρομικού Σταθμού Βόλου και του Μουτζούρη (τρενάκι Πηλίου), έργα του Ντε Κίρικο.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 4: Ασύμβατη Τεχνολογική Επιλογή -->
+        <div class="slide" id="slide4">
+            <div class="slide-content">
+                <h1 class="slide-title">Το Κόστος του Μετρικού Εύρους (1.00 μ.)</h1>
+                <p class="slide-text"><strong>Επιλογή:</strong> Το δίκτυο Βόλος – Καλαμπάκα κατασκευάστηκε με μετρικό εύρος (1.00 μ.) λόγω του μειωμένου κόστους κατασκευής σε πεδινά εδάφη.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Τεχνικό Χάσμα:</strong> Η επιλογή αυτή δημιούργησε ασυμβατότητα με το διεθνές κανονικό εύρος (1,435 μ.) που χρησιμοποιούσε ο εθνικός άξονας (Λάρισαϊκός), με αποτέλεσμα την λειτουργική απομόνωση.</p>
+                </div>
+                
+                <p class="slide-text"><strong>Διαχρονικό Πρόβλημα:</strong> Αυτή η ασυμβατότητα αποτέλεσε τον κύριο λόγο για την μετέπειτα υποβάθμιση και κατάργηση του μετρικού τμήματος.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-ruler-horizontal"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Εικόνα με διαφορετικά πλάτη σιδηροτροχιών (standard 1435mm vs metre 1000mm).
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 5: Χρονολόγιο Κατασκευής -->
+        <div class="slide" id="slide5">
+            <div class="slide-content">
+                <h1 class="slide-title">Τα Εγκαίνια της Γραμμής (1884-1885)</h1>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1883</div>
+                        <div>Παραδίδεται το τμήμα Βόλος – Βελεστίνο (Κόμβος).</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1884</div>
+                        <div>13 Νοεμβρίου: Παραδίδεται σε λειτουργία το τμήμα Βελεστίνον – Φάρσαλα.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1885</div>
+                        <div>30 Ιουνίου: Η γραμμή φτάνει στους Σοφάδες (περιοχή Παλαιοφαρσάλου).</div>
+                    </div>
+                </div>
+                
+                <p class="slide-text"><strong>Σκοπός:</strong> Η γραμμή είχε 24 σταθμούς και στάσεις σε όλο το μήκος της (Βελεστίνο–Καλαμπάκα), ενισχύοντας την περιφερειακή επικοινωνία.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Παλιά φωτογραφία του Σιδηροδρομικού Σταθμού Παλαιοφαρσάλου (πρώην Σταυρός) στην αρχική του μορφή.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 6: Καταγραφή Ιστορικών Σταθμών -->
+        <div class="slide" id="slide6">
+            <div class="slide-content">
+                <h1 class="slide-title">Οι Πόλοι Ανάπτυξης της Ανατολικής Θεσσαλίας</h1>
+                
+                <div class="station-list">
+                    <div class="station-item">
+                        <div class="station-name">Βελεστίνο</div>
+                        <div>Σταθμός 3ης Τάξης, κόμβος διακλάδωσης προς Λάρισα και Φάρσαλα/Καλαμπάκα.</div>
+                    </div>
+                    
+                    <div class="station-item">
+                        <div class="station-name">Αερινό</div>
+                        <div>Σταθμός 4ης Τάξης</div>
+                        <div class="historical-name">(πρώην Αϊβαλή)</div>
+                    </div>
+                    
+                    <div class="station-item">
+                        <div class="station-name">Ρήγαιον</div>
+                        <div class="historical-name">(πρώην Ορμάν Μαγούλα)</div>
+                    </div>
+                    
+                    <div class="station-item">
+                        <div class="station-name">Σιτόχωρον</div>
+                        <div class="historical-name">(πρώην Τοπουσλάρ)</div>
+                    </div>
+                </div>
+                
+                <p class="slide-text"><strong>Ρόλος:</strong> Οι σταθμοί αυτοί συνέβαλαν στην αγροτική ανάπτυξη και λειτούργησαν ως κέντρα μεταφοράς και ανταλλαγής πληροφοριών για τις τοπικές κοινωνίες.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Πίνακας με τις παλιές/νέες ονομασίες των σταθμών (π.χ. Αϊβαλή → Αερινό, Τοπουσλάρ → Σιτόχωρον).
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 7: Τα Φάρσαλα -->
+        <div class="slide" id="slide7">
+            <div class="slide-content">
+                <h1 class="slide-title">Ο Σταθμός Φαρσάλων: Κέντρο Logistics του Κάμπου</h1>
+                
+                <p class="slide-text"><strong>Κατηγορία:</strong> Ο Σταθμός Φαρσάλων ήταν σταθμός 3ης Τάξης στο μετρικό δίκτυο.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Οικονομικός Ρόλος:</strong> Ήταν κρίσιμος για τη μεταφορά των αγροτικών προϊόντων (π.χ., ρεβίθι Φαρσάλων) προς τον Βόλο, τροφοδοτώντας τις αλευροβιομηχανίες και το λιμάνι.</p>
+                </div>
+                
+                <p class="slide-text"><strong>Κέντρο Ανεφοδιασμού:</strong> Αποτέλεσε κέντρο ανεφοδιασμού της αγοράς των Φαρσάλων με υλικά από τη βιομηχανία του Βόλου για αρκετές δεκαετίες.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία του Σταθμού Φαρσάλων (Παλαιοφαρσάλου) με αμαξοστοιχία και αγροτικά προϊόντα.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 8: Παλαιοφάρσαλος -->
+        <div class="slide" id="slide8">
+            <div class="slide-content">
+                <h1 class="slide-title">Παλαιοφάρσαλος: Η Μεγάλη Διασταύρωση</h1>
+                
+                <p class="slide-text"><strong>Ιστορική Ονομασία:</strong> Ο σταθμός άνοιξε ως Σταυρός στις 30 Ιουνίου 1885.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Κόμβος:</strong> Ήταν το σημείο όπου η μετρική γραμμή των ΣΘΣ διασταυρωνόταν με τον κεντρικό άξονα κανονικού εύρους Αθήνα-Θεσσαλονίκη (Λαρισαϊκός).</p>
+                </div>
+                
+                <p class="slide-text"><strong>Στρατηγική Σημασία:</strong> Υπήρξε κόμβος επικοινωνίας για τις θεσσαλικές πόλεις (Βόλος, Καρδίτσα, Τρίκαλα) και πέρασμα σημαντικών πολιτικών και στρατιωτικών προσωπικοτήτων (π.χ., Βασιλιάς Γεώργιος Α', Ν. Πλαστήρας, Ι. Μεταξάς).</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Σύγχρονη φωτογραφία του Σταθμού Παλαιοφαρσάλου με τις τέσσερις αποβάθρες και την ηλεκτροκίνηση.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 9: Ενσωμάτωση στο Κράτος (1955) -->
+        <div class="slide" id="slide9">
+            <div class="slide-content">
+                <h1 class="slide-title">Το Τέλος της Αυτόνομης Λειτουργίας</h1>
+                
+                <div class="two-column">
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Κρατικοποίηση (1955)</h3>
+                        <p>Ο Σιδηρόδρομος Θεσσαλίας (ΣΘΣ) κρατικοποιήθηκε και ενσωματώθηκε στους Σιδηροδρόμους Ελληνικού Κράτους (ΣΕΚ).</p>
+                    </div>
+                    
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Μετατροπή Εύρους (1960)</h3>
+                        <p>Η γραμμή Βόλος – Λάρισα μετατράπηκε σε κανονικό εύρος (1,435 μ.) για να ενωθεί με τον εθνικό κορμό.</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <p><strong>Συνέπεια:</strong> Αυτή η κίνηση υποβάθμισε τον ρόλο του μετρικού δικτύου (όπως το τμήμα Βελεστίνο–Παλαιοφάρσαλος), το οποίο έγινε όλο και πιο λειτουργικά περιφερειακό.</p>
+                </div>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Εικόνα παλαιάς ατμάμαξας (μετρικού εύρους, π.χ., Linke Hoffman) και δίπλα της σύγχρονου πετρελαιοκίνητου συρμού.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 10: Η Παρακμή (1970-1999) -->
+        <div class="slide" id="slide10">
+            <div class="slide-content">
+                <h1 class="slide-title">Η Μεγάλη Αλλαγή: Το Αυτοκίνητο Αντικαθιστά το Τρένο</h1>
+                
+                <p class="slide-text"><strong>Υποχώρηση:</strong> Από το 1975 και μετά, ο Σταθμός Παλαιοφαρσάλου άρχισε να χάνει τη ζωτικότητά του, καθώς το αυτοκίνητο και οι οδικές μεταφορές κυριάρχησαν.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Ανταγωνισμός:</strong> Παρόλο που τα πρώτα αυτοκίνητα εμφανίστηκαν τη δεκαετία του '50, οι μεταφορές (επιβατών και εμπορευμάτων) με τον σιδηρόδρομο εκτελούνταν έως και τη δεκαετία του 1970.</p>
+                </div>
+                
+                <p class="slide-text"><strong>Οριστικό Τέλος:</strong> Η γραμμή Βελεστίνο – Παλαιοφάρσαλος έπαυσε να λειτουργεί στις 28 Ιουνίου 1998/1999, με διοικητική απόφαση του ΟΣΕ, η οποία προκάλεσε έντονες αντιδράσεις.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία εγκαταλελειμμένων ξύλινων βαγονιών σε κάποιο σταθμό της γραμμής.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 11: Διάσπαση Γραμμής (2001) -->
+        <div class="slide" id="slide11">
+            <div class="slide-content">
+                <h1 class="slide-title">Η Σύγχρονη Τύχη των Δύο Σκελών</h1>
+                
+                <div class="two-column">
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Ανατολικό Σκέλος</h3>
+                        <p><strong>Βελεστίνο – Παλαιοφάρσαλος</strong><br>Ανενεργό μετρικό - Αφέθηκε στην τύχη του.</p>
+                    </div>
+                    
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Δυτικό Σκέλος</h3>
+                        <p><strong>Παλαιοφάρσαλος – Καλαμπάκα</strong><br>Μετατράπηκε σε κανονικό εύρος (1,435 μ.) το 2001 για να συνδεθεί με τον κύριο άξονα.</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <p><strong>Συνέπεια:</strong> Αυτή η κίνηση εξασφάλισε τη σύνδεση της Δυτικής Θεσσαλίας (Τρίκαλα, Καλαμπάκα) με το εθνικό δίκτυο, αλλά άφησε το τμήμα προς τον Βόλο αποκομμένο και χωρίς λειτουργική προοπτική.</p>
+                </div>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Χάρτης που δείχνει το μετρικό δίκτυο (κόκκινο) και το νέο κανονικού εύρους (πράσινο) μετά το 2001.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 12: Συνέπειες Διακοπής -->
+        <div class="slide" id="slide12">
+            <div class="slide-content">
+                <h1 class="slide-title">Η Απομόνωση και η Χαμένη Περιφερειακή Ανάπτυξη</h1>
+                
+                <p class="slide-text"><strong>Απομόνωση:</strong> Η κατάργηση της γραμμής οδήγησε σε συγκεντροποίηση των μεταφορών στον οδικό άξονα, αυξάνοντας το κόστος μεταφοράς αγροτικών προϊόντων.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Χαμένες Ευκαιρίες:</strong> Η λειτουργία της γραμμής παρείχε κρίσιμες δευτερογενείς επιπτώσεις, όπως η περιφερειακή ανάπτυξη, η αποκέντρωση επιχειρήσεων και η δημιουργία «πόλεων δορυφόρων» (όπως τα Φάρσαλα). Η διακοπή εξουδετέρωσε αυτόν τον αναπτυξιακό δυναμισμό.</p>
+                </div>
+                
+                <p class="slide-text"><strong>Κριτική:</strong> Η γραμμή κρίθηκε «πολύ σημαντική για την οικονομία της περιοχής» και η κατάργησή της ήταν μια «αδικαιολόγητη καθυστέρηση» στην ανάπτυξη.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Διάγραμμα που συγκρίνει το μερίδιο σιδηροδρομικών μεταφορών (πολύ χαμηλό στην Ελλάδα) με διεθνή πρότυπα.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 13: Υποβάθμιση και Κίνδυνος Εκποίησης -->
+        <div class="slide" id="slide13">
+            <div class="slide-content">
+                <h1 class="slide-title">Η Απειλή της Οικοπεδοποίησης</h1>
+                
+                <p class="slide-text"><strong>Ανενεργός Γη:</strong> Η ιδιοκτησία της γραμμής ανήκει στον ΟΣΕ (και η διαχείριση στη ΓΑΙΑΟΣΕ), αλλά η μη χρήση καθιστά τη γη ευάλωτη σε νομικούς κινδύνους.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Οικοπεδοποίηση:</strong> Εάν η σιδηροδρομική αρχή θεωρήσει τη γη πλεονάζουσα περιουσία, υπάρχει ο κίνδυνος για κατάργηση και εκποίηση (οικοπεδοποίηση), καταστρέφοντας οριστικά τον γραμμικό διάδρομο.</p>
+                </div>
+                
+                <p class="slide-text"><strong>Μουσειακή Διάσωση:</strong> Οι Σύλλογοι Φίλων του Σιδηροδρόμου τονίζουν την ανάγκη για άμεσο χαρακτηρισμό των γραμμών ως πολιτιστικής κληρονομιάς για να αποτραπεί η εκποίηση, μια προσπάθεια που είναι σε εξέλιξη.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Εικόνα πινακίδας «Πωλείται» (συμβολική) σε παρακείμενο χώρο εγκαταλελειμμένης γραμμής.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 14: Μάθημα από Κακοκαιρία Daniel -->
+        <div class="slide" id="slide14">
+            <div class="slide-content">
+                <h1 class="slide-title">Ακραία Φαινόμενα και η Αδήλωτη Αξία της Εφεδρείας</h1>
+                
+                <p class="slide-text"><strong>Καταστροφή:</strong> Η Κακοκαιρία Daniel προκάλεσε ζημιές άνω των 2,2 δισ. € και οδήγησε στην καταστροφή 180 χλμ. ενεργού δικτύου, συμπεριλαμβανομένων των κάθετων αξόνων (Λάρισα–Βόλος, Παλαιοφάρσαλος–Καλαμπάκα).</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Ανθεκτικότητα:</strong> Η αδρανοποίηση της παλαιάς μετρικής γραμμής Παλαιοφάρσαλος – Βελεστίνο στέρησε από την περιοχή έναν εφεδρικό μηχανισμό μεταφορών.</p>
+                </div>
+                
+                <p class="slide-text"><strong>Στρατιωτικό Προηγούμενο:</strong> Σύμφωνα με ιστορικές αναλύσεις, η παλαιά επιφανειακή χάραξη μπορεί να επισκευαστεί και να επαναχρησιμοποιηθεί πολύ ευκολότερα σε περίπτωση καταστροφής, σε αντίθεση με τις σύγχρονες σήραγγες.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-flood"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία γέφυρας ή γραμμής που καταστράφηκε από τις πλημμύρες του 2023.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 15: Τροχαίο Υλικό ως Κειμήλιο -->
+        <div class="slide" id="slide15">
+            <div class="slide-content">
+                <h1 class="slide-title">Οι Ατμάμαξες του 1900: Μουσειακή Διάσωση</h1>
+                
+                <p class="slide-text"><strong>Ιστορική Αξία:</strong> Στις εγκαταστάσεις του ΟΣΕ στον Βόλο διατηρείται σημαντικό ιστορικό τροχαίο υλικό της εποχής των ΣΘΣ, συμπεριλαμβανομένων ατμαμαξών που χρονολογούνται γύρω στο 1900 και ξύλινων βαγονιών.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Linke Hoffman:</strong> Στην περιοχή υπήρχε η μοναδική ατμάμαξα Linke Hoffman (κατασκευής 1927), η οποία προτείνεται να επισκευαστεί και να αξιοποιηθεί για μουσειακά δρομολόγια.</p>
+                </div>
+                
+                <p class="slide-text"><strong>Αδέσποτα Κειμήλια:</strong> Τροχαίο υλικό σημαντικής ιστορικής αξίας βρίσκεται σήμερα εγκαταλελειμμένο στους σταθμούς Βελεστίνου και Ενωτικής Παλαιοφαρσάλου, περιμένοντας τη συντήρηση και την ανάδειξή του.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-monument"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία της Linke Hoffman ή άλλης ιστορικής ατμάμαξας των ΣΘΣ.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 16: Rail-to-Trail -->
+        <div class="slide" id="slide16">
+            <div class="slide-content">
+                <h1 class="slide-title">Η Μετατροπή σε Πράσινη Διαδρομή (Rail-to-Trail)</h1>
+                
+                <div class="three-column">
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Διεθνής Τάση</h3>
+                        <p>Η μετατροπή εγκαταλελειμμένων σιδηροδρομικών διαδρόμων σε διαδρομές για περπάτημα/ποδηλασία είναι ένα παγκόσμιο μοντέλο επιτυχίας (π.χ., High Line στη Νέα Υόρκη).</p>
+                    </div>
+                    
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Ιδανική Χάραξη</h3>
+                        <p>Οι σιδηροδρομικές γραμμές είναι ιδανικές για ποδηλασία λόγω των εξαιρετικά ήπιων κλίσεων (μέγιστο 3%), οι οποίες είναι προσβάσιμες σε όλες τις ηλικίες.</p>
+                    </div>
+                    
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Τοπική Εφαρμογή</h3>
+                        <p>Η αξιοποίηση τμημάτων της γραμμής Παλαιοφάρσαλος – Βελεστίνο ως ποδηλατόδρομος/γραμμικό πάρκο αναβαθμίζει το περιβάλλον και ενισχύει τη βιώσιμη κινητικότητα.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-bicycle"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία γραμμικού πάρκου (Rail-Trail) με ανθρώπους να περπατούν και να κάνουν ποδήλατο, με παλιές ράγες στο πλάι.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 17: Τουριστικά Παραδείγματα στην Ελλάδα -->
+        <div class="slide" id="slide17">
+            <div class="slide-content">
+                <h1 class="slide-title">Πρότυπα Αξιοποίησης: Τι Λειτουργεί στη Χώρα μας;</h1>
+                
+                <div class="three-column">
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Μουτζούρης (Πήλιο)</h3>
+                        <p>Η γραμμή στενού εύρους 600mm (Βόλος-Μηλιές) αποτελεί ένα από τα πιο αναγνωρίσιμα τουριστικά προϊόντα της Θεσσαλίας, με προτάσεις για πύκνωση δρομολογίων λόγω της αυξημένης ζήτησης.</p>
+                    </div>
+                    
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Κοιλάδα Τεμπών</h3>
+                        <p>Στην παλιά γραμμή των Τεμπών, πραγματοποιούνται εθελοντικά μουσειακά δρομολόγια (με δρεζίνες), αξιοποιώντας την ιστορική χάραξη.</p>
+                    </div>
+                    
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Ερευνητική Στήριξη</h3>
+                        <p>Το ΕΜΠ σε συνεργασία με την Περιφέρεια Αττικής εκπονεί ερευνητικό πρόγραμμα για την αξιοποίηση εγκαταλελειμμένων γραμμών ως διαδρομές περπατήματος και ποδηλάτου.</p>
+                    </div>
+                </div>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία του «Μουτζούρη» (τρενάκι Πηλίου) σε λειτουργία.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 18: Τουριστικό Orient Express -->
+        <div class="slide" id="slide18">
+            <div class="slide-content">
+                <h1 class="slide-title">Η Διεθνής Σύνδεση: Βόλος – Μετέωρα (Καλαμπάκα)</h1>
+                
+                <div class="highlight-box">
+                    <p><strong>Νέα Δράση:</strong> Υπάρχει πρόταση για τη δρομολόγηση ενός νέου ημερήσιου θεματικού τρένου υψηλών ανέσεων –τύπου ORIENT EXPRESS– για τη μεταφορά τουριστών από τον Βόλο προς τα Μετέωρα.</p>
+                </div>
+                
+                <p class="slide-text"><strong>Διαδρομή:</strong> Το θεματικό τρένο θα εκτελούσε το δρομολόγιο Βόλος – Λάρισα – Παλαιοφάρσαλος – Καλαμπάκα (χρησιμοποιώντας το ενεργό, κανονικού εύρους, δίκτυο).</p>
+                
+                <p class="slide-text"><strong>Σημασία:</strong> Μια τέτοια δράση αναδεικνύει την τουριστική αξία της Θεσσαλίας και ενισχύει την εικόνα του σιδηροδρόμου ως πολιτιστικό αγαθό.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-globe-europe"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Σχέδιο (rendering) πολυτελούς τουριστικού συρμού με φόντο τα Μετέωρα.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 19: Θεσμικές Προκλήσεις -->
+        <div class="slide" id="slide19">
+            <div class="slide-content">
+                <h1 class="slide-title">Ποιος θα Διαφυλάξει το Δίκτυο; Η Ευθύνη των Φορέων</h1>
+                
+                <p class="slide-text"><strong>Αναγκαία Δράση:</strong> Ο χαρακτηρισμός της ανενεργής γραμμής ως πολιτιστικού μνημείου είναι η μόνη ασπίδα κατά της εκποίησης και της οικοπεδοποίησης.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Ολιστική Ανάκαμψη:</strong> Το Υπουργείο Υποδομών και Μεταφορών έχει δρομολογήσει έργα ύψους 463 εκατ. € για την αποκατάσταση του ενεργού δικτύου, γεγονός που σημαίνει ότι η χρηματοδότηση του μετρικού δικτύου πρέπει να προέλθει από εναλλακτικές πηγές.</p>
+                </div>
+                
+                <p class="slide-text"><strong>Συνέργειες:</strong> Απαιτείται συνεργασία μεταξύ Δήμων (όπως Βόλου, Καρδίτσας, Λάρισας) και ΜΚΟ/Συλλόγων Φίλων του Σιδηροδρόμου για τη δημιουργία φορέων διαχείρισης των ανενεργών διαδρόμων.</p>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Λογότυπα ή σύμβολα των εμπλεκόμενων φορέων (ΟΣΕ, ΓΑΙΑΟΣΕ, Δήμοι, Σύλλογοι) που δείχνουν τη συνεργασία.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Διαφάνεια 20: Συμπεράσματα -->
+        <div class="slide" id="slide20">
+            <div class="slide-content">
+                <h1 class="slide-title">Η Γραμμή του Μέλλοντος: Κληρονομιά και Βιωσιμότητα</h1>
+                
+                <div class="highlight-box">
+                    <p><strong>Κληρονομιά:</strong> Η μετρική γραμμή Παλαιοφάρσαλος – Βελεστίνο είναι ένα αναπόσπαστο κεφάλαιο της βιομηχανικής ιστορίας της Θεσσαλίας, άξιο να διατηρηθεί και να αναδειχθεί.</p>
+                </div>
+                
+                <div class="three-column">
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Πολιτιστική/Τουριστική</h3>
+                        <p>Heritage Rail - Μουσειακή Αναβίωση</p>
+                    </div>
+                    
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Αναψυχής/Περιβαλλοντική</h3>
+                        <p>Rail-to-Trail - Πράσινη Διαδρομή</p>
+                    </div>
+                    
+                    <div class="proposal-card">
+                        <h3 class="proposal-title">Στρατηγική</h3>
+                        <p>Εφεδρικό δίκτυο ανθεκτικότητας σε κρίσεις</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <p><strong>Τελική Έκκληση:</strong> Η Θεσσαλία έχει την ευκαιρία να μετατρέψει την εγκαταλελειμμένη υποδομή από ένα βάρος του παρελθόντος σε έναν πολύτιμο πόρο για τη βιώσιμη ανάπτυξη του μέλλοντος.</p>
+                </div>
+                
+                <div class="visual-material">
+                    <div class="visual-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <div class="visual-text">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Εικόνα με το λογότυπο της παρουσίασης ή μια σύνθεση που να συνδυάζει την ιστορική και τη σύγχρονη χρήση (π.χ. τρένο και ποδήλατο).
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Αριθμός διαφάνειας -->
+        <div class="slide-number">
+            <span id="current-slide">1</span> / <span id="total-slides">20</span>
+        </div>
+        
+        <!-- Πλοήγηση -->
+        <div class="navigation">
+            <button class="nav-btn" id="prev-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="nav-btn" id="next-btn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const currentSlideElement = document.getElementById('current-slide');
+            const totalSlidesElement = document.getElementById('total-slides');
+            
+            let currentSlideIndex = 0;
+            const totalSlides = slides.length;
+            
+            // Ενημέρωση του συνολικού αριθμού διαφανειών
+            totalSlidesElement.textContent = totalSlides;
+            
+            // Ενημέρωση της τρέχουσας διαφάνειας
+            function updateCurrentSlide() {
+                currentSlideElement.textContent = currentSlideIndex + 1;
+            }
+            
+            // Μετακίνηση σε συγκεκριμένη διαφάνεια
+            function goToSlide(index) {
+                // Εξασφάλιση ότι ο δείκτης είναι εντός ορίων
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                
+                // Απόκρυψη της τρέχουσας διαφάνειας
+                slides[currentSlideIndex].classList.remove('active');
+                
+                // Εμφάνιση της νέας διαφάνειας
+                slides[index].classList.add('active');
+                
+                // Ενημέρωση του τρέχοντος δείκτη
+                currentSlideIndex = index;
+                updateCurrentSlide();
+            }
+            
+            // Κουμπί "Επόμενη"
+            nextBtn.addEventListener('click', () => {
+                goToSlide(currentSlideIndex + 1);
+            });
+            
+            // Κουμπί "Προηγούμενη"
+            prevBtn.addEventListener('click', () => {
+                goToSlide(currentSlideIndex - 1);
+            });
+            
+            // Πλοήγηση με πλήκτρα
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                    goToSlide(currentSlideIndex + 1);
+                } else if (e.key === 'ArrowLeft') {
+                    goToSlide(currentSlideIndex - 1);
+                } else if (e.key >= '1' && e.key <= '9') {
+                    // Μεταβαίνει στις πρώτες 9 διαφάνειες με τα πλήκτρα 1-9
+                    const slideNumber = parseInt(e.key) - 1;
+                    if (slideNumber < totalSlides) {
+                        goToSlide(slideNumber);
+                    }
+                } else if (e.key === '0') {
+                    // Μεταβαίνει στη 10η διαφάνεια με το πλήκτρο 0
+                    goToSlide(9);
+                }
+            });
+            
+            // Εμφάνιση της πρώτης διαφάνειας
+            updateCurrentSlide();
+            
+            // Δυνατότητα swipe για κινητές συσκευές
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            document.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            document.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+                
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        // Swipe αριστερά - επόμενη διαφάνεια
+                        goToSlide(currentSlideIndex + 1);
+                    } else {
+                        // Swipe δεξιά - προηγούμενη διαφάνεια
+                        goToSlide(currentSlideIndex - 1);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
