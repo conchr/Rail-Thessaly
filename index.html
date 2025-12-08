@@ -2,8 +2,8 @@
 <html lang="el">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Η Σιδηροδρομική Κληρονομιά της Θεσσαλίας: Από το Μετρικό Δίκτυο (1884) στη Βιώσιμη Αξιοποίηση (2025)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=0.1">
+    <title>Η Γραμμή Παλαιοφάρσαλος – Βελεστίνο και η Ιστορία των Σιδηροδρόμων Θεσσαλίας</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -25,7 +25,85 @@
             min-height: 100vh;
             position: relative;
             overflow: hidden;
-            padding-top: 120px; /* Χώρος για το header */
+            padding-top: 100px;
+        }
+        
+        /* Εισαγωγική και Τελική Σελίδα */
+        .intro-page, .end-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .intro-page {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki2.jpg');
+        }
+        
+        .end-page {
+            background: linear-gradient(135deg, #0a1931 0%, #185adb 100%);
+        }
+        
+        .page-content {
+            background: rgba(10, 25, 49, 0.85);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 3px solid #ffc947;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            color: #ffc947;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            line-height: 1.3;
+        }
+        
+        .page-subtitle {
+            font-size: 1.8rem;
+            color: #a8d8ea;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+        
+        .start-btn, .restart-btn {
+            background: linear-gradient(135deg, #185adb 0%, #0a1931 100%);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #ffc947;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .start-btn:hover, .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #1f6eff 0%, #0d2a5a 100%);
+        }
+        
+        .start-btn:active, .restart-btn:active {
+            transform: translateY(-1px);
         }
         
         /* Header */
@@ -34,7 +112,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 120px;
+            height: 100px;
             background: rgba(10, 25, 49, 0.95);
             z-index: 1000;
             display: flex;
@@ -53,7 +131,7 @@
         }
         
         .header-title {
-            font-size: 1.4rem;
+            font-size: 1.2rem;
             color: #ffc947;
             font-weight: 700;
             max-width: 70%;
@@ -73,26 +151,26 @@
         }
         
         .header-subtitle {
-            font-size: 1rem;
+            font-size: 0.9rem;
             color: #a8d8ea;
-            margin-top: 8px;
+            margin-top: 5px;
             font-weight: 300;
             padding-bottom: 5px;
-            border-bottom: 1px solid rgba(255, 201, 71, 0.2);
             width: 100%;
         }
         
         .slide {
             position: relative;
             width: 100%;
-            min-height: calc(100vh - 120px);
+            min-height: calc(100vh - 100px);
             display: none;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
             padding: 2rem;
             transition: opacity 0.8s ease-in-out;
             opacity: 0;
+            overflow-y: auto;
         }
         
         .slide.active {
@@ -110,6 +188,8 @@
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
             border-left: 8px solid #ffc947;
             border-top: 1px solid rgba(255, 201, 71, 0.2);
+            margin-top: 0;
+            margin-bottom: 2rem;
         }
         
         .slide-title {
@@ -165,6 +245,21 @@
             border-left: 4px solid #ffc947;
         }
         
+        .station-visual {
+            margin: 2rem 0 1rem 0;
+            padding: 1rem;
+            background: rgba(168, 216, 234, 0.1);
+            border-radius: 10px;
+            border-top: 3px solid #185adb;
+        }
+        
+        .station-visual-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #a8d8ea;
+            font-weight: 600;
+        }
+        
         .visual-title {
             font-size: 1rem;
             margin-bottom: 10px;
@@ -188,6 +283,9 @@
             border: 2px solid #ffc947;
             border-radius: 5px;
             transition: transform 0.2s, box-shadow 0.2s;
+            aspect-ratio: 1;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
         }
         
         .thumbnail:hover {
@@ -195,7 +293,7 @@
             box-shadow: 0 0 10px rgba(255, 201, 71, 0.5);
         }
         
-        /* Modal for full-size images */
+        /* Modal για full-size εικόνες */
         .image-modal {
             display: none;
             position: fixed;
@@ -268,7 +366,7 @@
         
         .slide-number {
             position: fixed;
-            top: 130px;
+            top: 110px;
             left: 2rem;
             z-index: 100;
             font-size: 1rem;
@@ -333,6 +431,7 @@
             padding: 1.5rem;
             border-radius: 10px;
             border-top: 4px solid #ffc947;
+            position: relative;
         }
         
         .proposal-title {
@@ -367,32 +466,391 @@
             font-size: 0.9rem;
         }
         
-        @media (max-width: 1024px) {
-            .slide-title {
-                font-size: 2.2rem;
+        .proposal-image-container {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* ================== RESPONSIVE IMPROVEMENTS ================== */
+        
+        /* 1. Βελτίωση για κινητά σε landscape */
+        @media (max-width: 896px) and (orientation: landscape) {
+            .presentation-header {
+                height: 70px;
+                padding: 5px 1rem;
+            }
+            
+            .presentation-container {
+                padding-top: 70px;
             }
             
             .header-title {
+                font-size: 0.9rem;
+            }
+            
+            .header-subtitle {
+                font-size: 0.8rem;
+                margin-top: 3px;
+            }
+            
+            .slide-content {
+                padding: 1.2rem;
+                margin: 0.5rem auto;
+                width: 95%;
+            }
+            
+            .slide-title {
+                font-size: 1.5rem;
+            }
+            
+            .slide-text {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+            
+            .thumbnail {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .navigation {
+                bottom: 1rem;
+            }
+            
+            .nav-btn {
+                width: 40px;
+                height: 40px;
                 font-size: 1.2rem;
+            }
+            
+            .slide-number {
+                top: 80px;
+                left: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .page-content {
+                padding: 1.5rem;
+                max-width: 90%;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* 2. Βελτίωση για tablets σε portrait */
+        @media (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
+            .slide-content {
+                width: 85%;
+                padding: 2rem;
+            }
+            
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .thumbnail {
+                width: 120px;
+                height: 120px;
             }
             
             .two-column, .three-column {
                 grid-template-columns: 1fr;
+                gap: 1.5rem;
             }
             
-            .station-list {
-                grid-template-columns: 1fr;
+            .page-content {
+                padding: 2.5rem;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* 3. Βελτίωση για tablets σε landscape */
+        @media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+            .presentation-header {
+                height: 90px;
+            }
+            
+            .presentation-container {
+                padding-top: 90px;
+            }
+            
+            .slide-content {
+                width: 90%;
+                max-width: 1000px;
+                padding: 2rem;
+            }
+            
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .three-column {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .thumbnail {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .page-content {
+                max-width: 700px;
+            }
+        }
+        
+        /* 4. Βελτίωση για desktop μεγάλων οθονών */
+        @media (min-width: 1440px) {
+            .slide-content {
+                max-width: 1400px;
+                padding: 3rem;
+            }
+            
+            .slide-title {
+                font-size: 3rem;
+            }
+            
+            .slide-subtitle {
+                font-size: 1.6rem;
+            }
+            
+            .slide-text {
+                font-size: 1.3rem;
+                line-height: 1.8;
+            }
+            
+            .thumbnail {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .two-column, .three-column {
+                gap: 2.5rem;
+            }
+            
+            .page-content {
+                max-width: 900px;
+                padding: 4rem;
+            }
+            
+            .page-title {
+                font-size: 3rem;
+            }
+        }
+        
+        /* 5. Βελτίωση για ultra-wide οθόνες */
+        @media (min-width: 1920px) {
+            .slide-content {
+                max-width: 1600px;
+            }
+            
+            .slide-title {
+                font-size: 3.5rem;
+            }
+            
+            .slide-text {
+                font-size: 1.4rem;
+            }
+            
+            .thumbnail {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .page-content {
+                max-width: 1000px;
+            }
+            
+            .page-title {
+                font-size: 3.5rem;
+            }
+        }
+        
+        /* 6. Βελτίωση για πολύ μικρές οθόνες */
+        @media (max-width: 360px) {
+            .presentation-header {
+                height: 85px;
+            }
+            
+            .presentation-container {
+                padding-top: 85px;
+            }
+            
+            .slide-content {
+                padding: 1rem;
+                width: 97%;
+            }
+            
+            .slide-title {
+                font-size: 1.5rem;
+            }
+            
+            .slide-subtitle {
+                font-size: 1rem;
+            }
+            
+            .slide-text {
+                font-size: 0.9rem;
+            }
+            
+            .thumbnail {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .image-container {
+                gap: 5px;
+            }
+            
+            .page-content {
+                padding: 1rem;
+                width: 95%;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .start-btn, .restart-btn {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* 7. Βελτίωση για μεσαίες οθόνες (laptops) */
+        @media (min-width: 1025px) and (max-width: 1366px) {
+            .slide-content {
+                max-width: 1100px;
+            }
+            
+            .thumbnail {
+                width: 110px;
+                height: 110px;
+            }
+        }
+        
+        /* 8. Προσθήκη smooth scrolling */
+        @media (prefers-reduced-motion: no-preference) {
+            .slide {
+                scroll-behavior: smooth;
+            }
+            
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+        
+        /* 9. Βελτίωση του header για οριζόντιους προσανατολισμούς */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .presentation-header {
+                flex-direction: row;
+                align-items: center;
+                height: 70px;
+            }
+            
+            .header-main {
+                flex: 1;
+            }
+            
+            .header-subtitle {
+                margin-top: 0;
+                margin-left: 2rem;
+                width: auto;
+                border-bottom: none;
+                border-left: 2px solid rgba(255, 201, 71, 0.2);
+                padding-left: 1rem;
+            }
+            
+            .presentation-container {
+                padding-top: 70px;
+            }
+            
+            .slide-number {
+                top: 80px;
+            }
+        }
+        
+        /* 10. Βελτίωση για πολύ μεγάλη ανάλυση (4K και πάνω) */
+        @media (min-width: 2560px) {
+            .slide-content {
+                max-width: 1800px;
+            }
+            
+            .slide-title {
+                font-size: 4rem;
+            }
+            
+            .slide-text {
+                font-size: 1.6rem;
+            }
+            
+            .thumbnail {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .page-content {
+                max-width: 1200px;
+                padding: 5rem;
+            }
+            
+            .page-title {
+                font-size: 4rem;
+            }
+            
+            .page-subtitle {
+                font-size: 2.5rem;
+            }
+            
+            .start-btn, .restart-btn {
+                padding: 1.5rem 4rem;
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* 11. Προσαρμογή για iOS devices */
+        @supports (-webkit-touch-callout: none) {
+            .slide {
+                min-height: -webkit-fill-available;
+            }
+            
+            .intro-page, .end-page {
+                height: -webkit-fill-available;
+            }
+        }
+        
+        /* 12. Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .page-content {
+                background: rgba(0, 0, 0, 0.9);
             }
         }
         
         @media (max-width: 768px) {
             .presentation-header {
-                height: 100px;
+                height: 90px;
                 padding: 10px 1rem;
             }
             
             .presentation-container {
-                padding-top: 100px;
+                padding-top: 90px;
             }
             
             .header-title {
@@ -440,7 +898,7 @@
             }
             
             .slide-number {
-                top: 105px;
+                top: 100px;
                 left: 1rem;
                 font-size: 0.9rem;
             }
@@ -453,15 +911,27 @@
                 width: 80px;
                 height: 80px;
             }
+            
+            .page-content {
+                padding: 2rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.5rem;
+            }
         }
         
         @media (max-width: 480px) {
             .presentation-header {
-                height: 90px;
+                height: 80px;
             }
             
             .presentation-container {
-                padding-top: 90px;
+                padding-top: 80px;
             }
             
             .header-main {
@@ -489,22 +959,61 @@
                 width: 60px;
                 height: 60px;
             }
+            
+            .page-content {
+                padding: 1.5rem;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .start-btn, .restart-btn {
+                padding: 0.8rem 1.8rem;
+                font-size: 1.1rem;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Εισαγωγική Σελίδα -->
+    <div class="intro-page" id="intro-page">
+        <div class="page-content">
+            <h1 class="page-title">Η Γραμμή Παλαιοφάρσαλος – Βελεστίνο και η Ιστορία των Σιδηροδρόμων Θεσσαλίας</h1>
+            <p class="page-subtitle">ΔΗΜΟΣ ΦΑΡΣΑΛΩΝ 2025</p>
+            <button class="start-btn" id="start-btn">
+                Δες την Παρουσίαση <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Τελική Σελίδα -->
+    <div class="end-page" id="end-page" style="display: none;">
+        <div class="page-content">
+            <h1 class="page-title">Η Γραμμή Παλαιοφάρσαλος – Βελεστίνο και η Ιστορία των Σιδηροδρόμων Θεσσαλίας</h1>
+            <p class="page-subtitle">Ευχαριστούμε που είδατε την παρουσίαση</p>
+            <button class="restart-btn" id="restart-btn">
+                <i class="fas fa-redo"></i> Ξαναδές την Παρουσίαση
+            </button>
+        </div>
+    </div>
+
     <!-- Header -->
-    <header class="presentation-header">
+    <header class="presentation-header" style="display: none;">
         <div class="header-main">
             <div class="header-title">
-                Η Σιδηροδρομική Κληρονομιά της Θεσσαλίας: Από το Μετρικό Δίκτυο (1884) στη Βιώσιμη Αξιοποίηση (2025)
+                Η Γραμμή Παλαιοφάρσαλος – Βελεστίνο και η Ιστορία των Σιδηροδρόμων Θεσσαλίας
             </div>
             <div class="municipality-text">
                 ΔΗΜΟΣ ΦΑΡΣΑΛΩΝ 2025
             </div>
         </div>
         <div class="header-subtitle">
-            Η Γραμμή Παλαιοφάρσαλος – Βελεστίνο και η Ιστορία των Σιδηροδρόμων Θεσσαλίας
+            Μια ιστορία 140 χρόνων - Από το Μετρικό Δίκτυο στη Βιώσιμη Αξιοποίηση
         </div>
     </header>
 
@@ -514,9 +1023,9 @@
         <img id="fullImage" src="" alt="Full size image">
     </div>
 
-    <div class="presentation-container">
+    <div class="presentation-container" style="display: none;">
         <!-- Διαφάνεια 1: Εισαγωγή -->
-        <div class="slide active" id="slide1">
+        <div class="slide" id="slide1">
             <div class="slide-content">
                 <h1 class="slide-title">Η Ξεχασμένη Ράγα: Μια Ιστορία 140 Ετών</h1>
                 <p class="slide-text">Η γραμμή Παλαιοφάρσαλος – Βελεστίνο (μετρικού εύρους, 1.00 μ.) ήταν τμήμα του πρώτου μεγάλου σιδηροδρομικού δικτύου στην Ελλάδα. Η λειτουργία της, που ξεκίνησε το 1884, έθεσε τις βάσεις για την οικονομική ανάπτυξη της Θεσσαλίας.</p>
@@ -527,7 +1036,7 @@
                 
                 <div class="visual-material">
                     <div class="visual-title">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφίες του ανενεργού σιδηροδρομικού διαδρόμου
+                        <strong>Εικόνες από τον εγκαταλελειμμένο σταθμό του Ρήγαιου</strong>
                     </div>
                     <div class="image-container">
                         <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio1.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio1.jpg" alt="Ρήγαιο 1">
@@ -547,12 +1056,12 @@
                 <p class="slide-text"><strong>Πλαίσιο:</strong> Η κατασκευή των Σιδηροδρόμων Θεσσαλίας (ΣΘΣ) ξεκίνησε μετά την προσάρτηση της περιοχής (1881) για να ενσωματωθεί ο εύφορος Θεσσαλικός κάμπος στην εθνική οικονομία.</p>
                 
                 <div class="highlight-box">
-                    <p><strong>Χαρίλαος Τρικούπης:</strong> Ο Πρωθυπουργός Χαρίλαος Τρικούπης θεώρησε το δίκτυο κεντρικό πυλώνα του εκσυγχρονισμού, αποσκοπώντας στη σύνδεση της ενδοχώρας με το λιμάνι του Βόλου (Volos Gate System).</p>
+                    <p><strong>Χαρίλαος Τρικούπης:</strong> Ο Πρωθυπουργός Χαρίλαος Τρικούπης θεώρησε το δίκτυο κεντρικό πυλώνα του εκσυγχρονισμού, αποσκοπώντας στη σύνδεση της ενδοχώρας με το λιμάνι του Βόλος (Volos Gate System).</p>
                 </div>
                 
                 <div class="visual-material">
                     <div class="visual-title">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Πορτρέτο του Χαρίλαου Τρικούπη
+                        <strong>Χαρίλαος Τρικούπης</strong>
                     </div>
                     <div class="image-container">
                         <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Xarilaos_Trikoupis.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Xarilaos_Trikoupis.jpg" alt="Χαρίλαος Τρικούπης">
@@ -567,13 +1076,13 @@
                 <h1 class="slide-title">Ο Ιταλός Μηχανικός πίσω από τον Σχεδιασμό</h1>
                 <p class="slide-text"><strong>Επικεφαλής Έργου:</strong> Την κατασκευή ανέλαβε ο μεγαλοτραπεζίτης Θ. Μαυρογορδάτος, με υπεύθυνο μηχανικό τον Ιταλό Εβαρίστο ντε Κίρικο.</p>
                 
-                <p class="slide-text"><strong>Μουσειακή Κληρονομιά:</strong> Ο Ντε Κίρικο σχεδίασε τον εντυπωσιακό Σιδηροδρομικό Σταθμό του Βόλου, ο οποίος διασώθηκε από τους σεισμούς του 1955-56 και φιλοξενεί σήμερα το Σιδηροδρομικό Μουσείο Θεσσαλίας.</p>
+                <p class="slide-text"><strong>Μουσειακή Κληρονομιά:</strong> Ο Ντε Κίρικο σχεδίασε τον εντυπωσιακό Σιδηροδρομικό Σταθμός του Βόλου, ο οποίος διασώθηκε από τους σεισμούς του 1955-56 και φιλοξενεί σήμερα το Σιδηροδρομικό Μουσείο Θεσσαλίας.</p>
                 
                 <p class="slide-text"><strong>Τεκμήρια:</strong> Στο Μουσείο φυλάσσονται σχέδια του Ντε Κίρικο, εκδοτήρια εισιτηρίων του 19ου αιώνα, και σπάνια κειμήλια.</p>
                 
                 <div class="visual-material">
                     <div class="visual-title">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Πορτρέτα και έργα
+                        <strong>Θ. Μαυρογορδάτος, Εβαρίστο ντε Κίρικο, Μουτζούρης - Πήλιο</strong>
                     </div>
                     <div class="image-container">
                         <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Mavrogordatos.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Mavrogordatos.jpg" alt="Θ. Μαυρογορδάτος">
@@ -622,7 +1131,7 @@
                 
                 <div class="visual-material">
                     <div class="visual-title">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Σταθμός Παλαιοφαρσάλου (πρώην Σταυρός)
+                        <strong>Σταθμός Παλαιοφαρσάλου</strong>
                     </div>
                     <div class="image-container">
                         <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos1.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos1.jpg" alt="Παλαιοφάρσαλος 1">
@@ -650,7 +1159,20 @@
                         <div>Σταθμός 4ης Τάξης</div>
                         <div class="historical-name">(πρώην Αϊβαλή)</div>
                     </div>
-                    
+                </div>
+                
+                <!-- Image Container για Αερινό -->
+                <div class="station-visual">
+                    <div class="station-visual-title">Σταθμός Αερινού</div>
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Aerino1.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Aerino1.jpg" alt="Αερινό 1">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Aerino2.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Aerino2.jpg" alt="Αερινό 2">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Aerino4.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Aerino4.jpg" alt="Αερινό 4">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Aerino5.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Aerino5.jpg" alt="Αερινό 5">
+                    </div>
+                </div>
+                
+                <div class="station-list">
                     <div class="station-item">
                         <div class="station-name">Ρήγαιον</div>
                         <div class="historical-name">(πρώην Ορμάν Μαγούλα)</div>
@@ -659,6 +1181,17 @@
                     <div class="station-item">
                         <div class="station-name">Σιτόχωρον</div>
                         <div class="historical-name">(πρώην Τοπουσλάρ)</div>
+                    </div>
+                </div>
+                
+                <!-- Image Container για Σιτόχωρον -->
+                <div class="station-visual">
+                    <div class="station-visual-title">Περιοχή Σιτόχωρου</div>
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/KDasolofos1.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/KDasolofos1.jpg" alt="Κ. Δασόλοφος 1">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/KDasolofos2.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/KDasolofos2.jpg" alt="Κ. Δασόλοφος 2">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Revmatia1.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Revmatia1.jpg" alt="Ρεύματα 1">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Revmatia2.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Revmatia2.jpg" alt="Ρεύματα 2">
                     </div>
                 </div>
                 
@@ -678,6 +1211,19 @@
                 </div>
                 
                 <p class="slide-text"><strong>Κέντρο Ανεφοδιασμού:</strong> Αποτέλεσε κέντρο ανεφοδιασμού της αγοράς των Φαρσάλων με υλικά από τη βιομηχανία του Βόλου για αρκετές δεκαετίες.</p>
+                
+                <!-- Image Container για Φάρσαλα -->
+                <div class="visual-material">
+                    <div class="visual-title">
+                        <strong>Σταθμός Φαρσάλων</strong>
+                    </div>
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Stathmos1.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Stathmos1.jpg" alt="Σταθμός 1">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Stathmos2.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Stathmos2.jpg" alt="Σταθμός 2">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Stathmos3.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Stathmos3.jpg" alt="Σταθμός 3">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Stathmos4.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Stathmos4.jpg" alt="Σταθμός 4">
+                    </div>
+                </div>
             </div>
         </div>
         
@@ -814,6 +1360,21 @@
                 </div>
                 
                 <p class="slide-text"><strong>Αδέσποτα Κειμήλια:</strong> Τροχαίο υλικό σημαντικής ιστορικής αξίας βρίσκεται σήμερα εγκαταλελειμμένο στους σταθμούς Βελεστίνου και Ενωτικής Παλαιοφαρσάλου, περιμένοντας τη συντήρηση και την ανάδειξή του.</p>
+                
+                <!-- Image Container για Ενωτική -->
+                <div class="visual-material">
+                    <div class="visual-title">
+                        <strong>Ενωτική Παλαιοφαρσάλου</strong>
+                    </div>
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki1.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki1.jpg" alt="Ενωτική 1">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki2.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki2.jpg" alt="Ενωτική 2">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki3.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki3.jpg" alt="Ενωτική 3">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki4.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki4.jpg" alt="Ενωτική 4">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki5.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki5.jpg" alt="Ενωτική 5">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki6.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki6.jpg" alt="Ενωτική 6">
+                    </div>
+                </div>
             </div>
         </div>
         
@@ -838,6 +1399,16 @@
                         <p>Η αξιοποίηση τμημάτων της γραμμής Παλαιοφάρσαλος – Βελεστίνο ως ποδηλατόδρομος/γραμμικό πάρκο αναβαθμίζει το περιβάλλον και ενισχύει τη βιώσιμη κινητικότητα.</p>
                     </div>
                 </div>
+                
+                <!-- Image Container για Rail-to-Trail -->
+                <div class="visual-material">
+                    <div class="visual-title">
+                        <strong>Rail-to-Trail</strong>
+                    </div>
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/RailtoTrail.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/RailtoTrail.jpg" alt="Rail-to-Trail">
+                    </div>
+                </div>
             </div>
         </div>
         
@@ -850,6 +1421,10 @@
                     <div class="proposal-card">
                         <h3 class="proposal-title">Μουτζούρης (Πήλιο)</h3>
                         <p>Η γραμμή στενού εύρους 600mm (Βόλος-Μηλιές) αποτελεί ένα από τα πιο αναγνωρίσιμα τουριστικά προϊόντα της Θεσσαλίας, με προτάσεις για πύκνωση δρομολογίων λόγω της αυξημένης ζήτησης.</p>
+                        <!-- Image Container για Μουτζούρης -->
+                        <div class="proposal-image-container">
+                            <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Moutzouris.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Moutzouris.jpg" alt="Μουτζούρης" style="width: 150px; height: 100px;">
+                        </div>
                     </div>
                     
                     <div class="proposal-card">
@@ -924,6 +1499,16 @@
                 <div class="highlight-box">
                     <p><strong>Τελική Έκκληση:</strong> Η Θεσσαλία έχει την ευκαιρία να μετατρέψει την εγκαταλελειμμένη υποδομή από ένα βάρος του παρελθόντος σε έναν πολύτιμο πόρο για τη βιώσιμη ανάπτυξη του μέλλοντος.</p>
                 </div>
+                
+                <!-- Image Container για TrainAndBike -->
+                <div class="visual-material">
+                    <div class="visual-title">
+                        <strong>Ιστορία - Βιωσιμότητα - Μέλλον</strong>
+                    </div>
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/TrainAndBike.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/TrainAndBike.jpg" alt="Τρένο και Ποδήλατο">
+                    </div>
+                </div>
             </div>
         </div>
         
@@ -945,6 +1530,12 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            const introPage = document.getElementById('intro-page');
+            const endPage = document.getElementById('end-page');
+            const presentationHeader = document.querySelector('.presentation-header');
+            const presentationContainer = document.querySelector('.presentation-container');
+            const startBtn = document.getElementById('start-btn');
+            const restartBtn = document.getElementById('restart-btn');
             const slides = document.querySelectorAll('.slide');
             const prevBtn = document.getElementById('prev-btn');
             const nextBtn = document.getElementById('next-btn');
@@ -977,10 +1568,41 @@
                 // Εμφάνιση της νέας διαφάνειας
                 slides[index].classList.add('active');
                 
+                // Επαναφορά της διάταξης στην κορυφή της διαφάνειας
+                slides[index].scrollTop = 0;
+                
+                // Επαναφορά της ολικής σελίδας στην κορυφή
+                window.scrollTo(0, 0);
+                
                 // Ενημέρωση του τρέχοντος δείκτη
                 currentSlideIndex = index;
                 updateCurrentSlide();
+                
+                // Εάν φτάσαμε στην τελευταία διαφάνεια, εμφάνιση της τελικής σελίδας
+                if (currentSlideIndex === totalSlides - 1) {
+                    setTimeout(() => {
+                        presentationHeader.style.display = 'none';
+                        presentationContainer.style.display = 'none';
+                        endPage.style.display = 'flex';
+                    }, 100);
+                }
             }
+            
+            // Έναρξη παρουσίασης
+            startBtn.addEventListener('click', function() {
+                introPage.style.display = 'none';
+                presentationHeader.style.display = 'flex';
+                presentationContainer.style.display = 'block';
+                goToSlide(0);
+            });
+            
+            // Επανέναρξη παρουσίασης
+            restartBtn.addEventListener('click', function() {
+                endPage.style.display = 'none';
+                presentationHeader.style.display = 'flex';
+                presentationContainer.style.display = 'block';
+                goToSlide(0);
+            });
             
             // Κουμπί "Επόμενη"
             nextBtn.addEventListener('click', () => {
@@ -994,22 +1616,24 @@
             
             // Πλοήγηση με πλήκτρα
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
-                    goToSlide(currentSlideIndex + 1);
-                } else if (e.key === 'ArrowLeft') {
-                    goToSlide(currentSlideIndex - 1);
-                } else if (e.key >= '1' && e.key <= '9') {
-                    // Μεταβαίνει στις πρώτες 9 διαφάνειες με τα πλήκτρα 1-9
-                    const slideNumber = parseInt(e.key) - 1;
-                    if (slideNumber < totalSlides) {
-                        goToSlide(slideNumber);
+                if (presentationContainer.style.display === 'block') {
+                    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                        goToSlide(currentSlideIndex + 1);
+                    } else if (e.key === 'ArrowLeft') {
+                        goToSlide(currentSlideIndex - 1);
+                    } else if (e.key >= '1' && e.key <= '9') {
+                        // Μεταβαίνει στις πρώτες 9 διαφάνειες με τα πλήκτρα 1-9
+                        const slideNumber = parseInt(e.key) - 1;
+                        if (slideNumber < totalSlides) {
+                            goToSlide(slideNumber);
+                        }
+                    } else if (e.key === '0') {
+                        // Μεταβαίνει στη 10η διαφάνεια με το πλήκτρο 0
+                        goToSlide(9);
+                    } else if (e.key === 'Escape') {
+                        // Κλείσιμο modal με Escape
+                        imageModal.classList.remove('active');
                     }
-                } else if (e.key === '0') {
-                    // Μεταβαίνει στη 10η διαφάνεια με το πλήκτρο 0
-                    goToSlide(9);
-                } else if (e.key === 'Escape') {
-                    // Κλείσιμο modal με Escape
-                    imageModal.classList.remove('active');
                 }
             });
             
@@ -1030,7 +1654,7 @@
                 const swipeThreshold = 50;
                 const diff = touchStartX - touchEndX;
                 
-                if (Math.abs(diff) > swipeThreshold) {
+                if (Math.abs(diff) > swipeThreshold && presentationContainer.style.display === 'block') {
                     if (diff > 0) {
                         // Swipe αριστερά - επόμενη διαφάνεια
                         goToSlide(currentSlideIndex + 1);
@@ -1064,8 +1688,29 @@
                 }
             });
             
-            // Εμφάνιση της πρώτης διαφάνειας
-            updateCurrentSlide();
+            // Επαναφορά διαφάνειας στην κορυφή όταν αλλάζει διαφάνεια
+            slides.forEach(slide => {
+                slide.addEventListener('transitionend', function() {
+                    if (this.classList.contains('active')) {
+                        this.scrollTop = 0;
+                    }
+                });
+            });
+            
+            // Προσθήκη ασύγχρονης φόρτωσης εικόνων για καλύτερη απόδοση
+            function preloadImages() {
+                const imageUrls = [
+                    'https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Enotiki2.jpg'
+                ];
+                
+                imageUrls.forEach(url => {
+                    const img = new Image();
+                    img.src = url;
+                });
+            }
+            
+            // Προφόρτωση εικόνων
+            preloadImages();
         });
     </script>
 </body>
