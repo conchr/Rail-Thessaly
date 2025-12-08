@@ -25,7 +25,7 @@
             min-height: 100vh;
             position: relative;
             overflow: hidden;
-            padding-top: 100px;
+            padding-top: 80px;
         }
         
         /* Εισαγωγική και Τελική Σελίδα */
@@ -754,7 +754,7 @@
         }
         
         /* 8. Προσθήκη smooth scrolling */
-        @media (prefers-reduced-motion: no-preference) {
+        @media (prefers-reduced-motion: no-pference) {
             .slide {
                 scroll-behavior: smooth;
             }
@@ -1591,15 +1591,13 @@
                 // Ενημέρωση του τρέχοντος δείκτη
                 currentSlideIndex = index;
                 updateCurrentSlide();
-                
-                // Εάν φτάσαμε στην τελευταία διαφάνεια, εμφάνιση της τελικής σελίδας
-                if (currentSlideIndex === totalSlides - 1) {
-                    setTimeout(() => {
-                        presentationHeader.style.display = 'none';
-                        presentationContainer.style.display = 'none';
-                        endPage.style.display = 'flex';
-                    }, 100);
-                }
+            }
+            
+            // Συνάρτηση για μετάβαση στην τελική σελίδα
+            function goToEndPage() {
+                presentationHeader.style.display = 'none';
+                presentationContainer.style.display = 'none';
+                endPage.style.display = 'flex';
             }
             
             // Έναρξη παρουσίασης
@@ -1620,7 +1618,12 @@
             
             // Κουμπί "Επόμενη"
             nextBtn.addEventListener('click', () => {
-                goToSlide(currentSlideIndex + 1);
+                // Εάν είμαστε στην τελευταία διαφάνεια (20), πάμε στην τελική σελίδα
+                if (currentSlideIndex === totalSlides - 1) {
+                    goToEndPage();
+                } else {
+                    goToSlide(currentSlideIndex + 1);
+                }
             });
             
             // Κουμπί "Προηγούμενη"
@@ -1632,7 +1635,12 @@
             document.addEventListener('keydown', (e) => {
                 if (presentationContainer.style.display === 'block') {
                     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
-                        goToSlide(currentSlideIndex + 1);
+                        // Εάν είμαστε στην τελευταία διαφάνεια (20), πάμε στην τελική σελίδα
+                        if (currentSlideIndex === totalSlides - 1) {
+                            goToEndPage();
+                        } else {
+                            goToSlide(currentSlideIndex + 1);
+                        }
                     } else if (e.key === 'ArrowLeft') {
                         goToSlide(currentSlideIndex - 1);
                     } else if (e.key >= '1' && e.key <= '9') {
@@ -1671,7 +1679,11 @@
                 if (Math.abs(diff) > swipeThreshold && presentationContainer.style.display === 'block') {
                     if (diff > 0) {
                         // Swipe αριστερά - επόμενη διαφάνεια
-                        goToSlide(currentSlideIndex + 1);
+                        if (currentSlideIndex === totalSlides - 1) {
+                            goToEndPage();
+                        } else {
+                            goToSlide(currentSlideIndex + 1);
+                        }
                     } else {
                         // Swipe δεξιά - προηγούμενη διαφάνεια
                         goToSlide(currentSlideIndex - 1);
