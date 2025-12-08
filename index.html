@@ -157,8 +157,7 @@
         }
         
         .visual-material {
-            display: flex;
-            align-items: flex-start;
+            display: block;
             margin: 1.5rem 0;
             padding: 1rem;
             background: rgba(255, 201, 71, 0.1);
@@ -166,18 +165,74 @@
             border-left: 4px solid #ffc947;
         }
         
-        .visual-icon {
-            font-size: 1.8rem;
+        .visual-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
             color: #ffc947;
-            margin-right: 1rem;
-            margin-top: 0.2rem;
-            flex-shrink: 0;
         }
         
-        .visual-text {
-            font-size: 1rem;
-            font-style: italic;
-            line-height: 1.5;
+        /* Image Container & Thumbnails */
+        .image-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+        
+        .thumbnail {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid #ffc947;
+            border-radius: 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .thumbnail:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(255, 201, 71, 0.5);
+        }
+        
+        /* Modal for full-size images */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .image-modal.active {
+            display: flex;
+        }
+        
+        .image-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border: 3px solid white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .image-modal .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 2001;
         }
         
         .navigation {
@@ -393,6 +448,11 @@
             .navigation {
                 bottom: 1rem;
             }
+            
+            .thumbnail {
+                width: 80px;
+                height: 80px;
+            }
         }
         
         @media (max-width: 480px) {
@@ -424,6 +484,11 @@
             .header-subtitle {
                 font-size: 0.8rem;
             }
+            
+            .thumbnail {
+                width: 60px;
+                height: 60px;
+            }
         }
     </style>
 </head>
@@ -443,6 +508,12 @@
         </div>
     </header>
 
+    <!-- Modal για full-size εικόνες -->
+    <div class="image-modal" id="imageModal">
+        <button class="close-btn">&times;</button>
+        <img id="fullImage" src="" alt="Full size image">
+    </div>
+
     <div class="presentation-container">
         <!-- Διαφάνεια 1: Εισαγωγή -->
         <div class="slide active" id="slide1">
@@ -455,11 +526,15 @@
                 </div>
                 
                 <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-image"></i>
+                    <div class="visual-title">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφίες του ανενεργού σιδηροδρομικού διαδρόμου
                     </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία του ανενεργού σιδηροδρομικού διαδρόμου καλυμμένου με χόρτα, συμβολίζοντας την εγκατάλειψη.
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio1.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio1.jpg" alt="Ρήγαιο 1">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio2.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio2.jpg" alt="Ρήγαιο 2">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio3.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio3.jpg" alt="Ρήγαιο 3">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio4.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio4.jpg" alt="Ρήγαιο 4">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio5.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Rigaio5.jpg" alt="Ρήγαιο 5">
                     </div>
                 </div>
             </div>
@@ -476,11 +551,11 @@
                 </div>
                 
                 <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-portrait"></i>
+                    <div class="visual-title">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Πορτρέτο του Χαρίλαου Τρικούπη
                     </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Πορτρέτο του Χαρίλαου Τρικούπη και παλαιός χάρτης της Ελλάδας που δείχνει τα νέα σύνορα του 1881.
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Xarilaos_Trikoupis.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Xarilaos_Trikoupis.jpg" alt="Χαρίλαος Τρικούπης">
                     </div>
                 </div>
             </div>
@@ -497,11 +572,13 @@
                 <p class="slide-text"><strong>Τεκμήρια:</strong> Στο Μουσείο φυλάσσονται σχέδια του Ντε Κίρικο, εκδοτήρια εισιτηρίων του 19ου αιώνα, και σπάνια κειμήλια.</p>
                 
                 <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-archway"></i>
+                    <div class="visual-title">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Πορτρέτα και έργα
                     </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία του Σιδηροδρομικού Σταθμού Βόλου και του Μουτζούρη (τρενάκι Πηλίου), έργα του Ντε Κίρικο.
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Mavrogordatos.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Mavrogordatos.jpg" alt="Θ. Μαυρογορδάτος">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/evaristoDeKiriko.png" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/evaristoDeKiriko.png" alt="Ευαρίστο ντε Κίρικο">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Moutzouris.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Moutzouris.jpg" alt="Μουτζούρης (τρενάκι Πηλίου)">
                     </div>
                 </div>
             </div>
@@ -518,15 +595,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Διαχρονικό Πρόβλημα:</strong> Αυτή η ασυμβατότητα αποτέλεσε τον κύριο λόγο για την μετέπειτα υποβάθμιση και κατάργηση του μετρικού τμήματος.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-ruler-horizontal"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Εικόνα με διαφορετικά πλάτη σιδηροτροχιών (standard 1435mm vs metre 1000mm).
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -553,11 +621,14 @@
                 <p class="slide-text"><strong>Σκοπός:</strong> Η γραμμή είχε 24 σταθμούς και στάσεις σε όλο το μήκος της (Βελεστίνο–Καλαμπάκα), ενισχύοντας την περιφερειακή επικοινωνία.</p>
                 
                 <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-train"></i>
+                    <div class="visual-title">
+                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Σταθμός Παλαιοφαρσάλου (πρώην Σταυρός)
                     </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Παλιά φωτογραφία του Σιδηροδρομικού Σταθμού Παλαιοφαρσάλου (πρώην Σταυρός) στην αρχική του μορφή.
+                    <div class="image-container">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos1.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos1.jpg" alt="Παλαιοφάρσαλος 1">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos2.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos2.jpg" alt="Παλαιοφάρσαλος 2">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos3.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos3.jpg" alt="Παλαιοφάρσαλος 3">
+                        <img class="thumbnail" src="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos4.jpg" data-full="https://raw.githubusercontent.com/conchr/Rail-Thessaly/main/Palaiofarsalos4.jpg" alt="Παλαιοφάρσαλος 4">
                     </div>
                 </div>
             </div>
@@ -592,15 +663,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Ρόλος:</strong> Οι σταθμοί αυτοί συνέβαλαν στην αγροτική ανάπτυξη και λειτούργησαν ως κέντρα μεταφοράς και ανταλλαγής πληροφοριών για τις τοπικές κοινωνίες.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-map-marked-alt"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Πίνακας με τις παλιές/νέες ονομασίες των σταθμών (π.χ. Αϊβαλή → Αερινό, Τοπουσλάρ → Σιτόχωρον).
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -616,15 +678,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Κέντρο Ανεφοδιασμού:</strong> Αποτέλεσε κέντρο ανεφοδιασμού της αγοράς των Φαρσάλων με υλικά από τη βιομηχανία του Βόλου για αρκετές δεκαετίες.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-warehouse"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία του Σταθμού Φαρσάλων (Παλαιοφαρσάλου) με αμαξοστοιχία και αγροτικά προϊόντα.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -640,15 +693,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Στρατηγική Σημασία:</strong> Υπήρξε κόμβος επικοινωνίας για τις θεσσαλικές πόλεις (Βόλος, Καρδίτσα, Τρίκαλα) και πέρασμα σημαντικών πολιτικών και στρατιωτικών προσωπικοτήτων (π.χ., Βασιλιάς Γεώργιος Α', Ν. Πλαστήρας, Ι. Μεταξάς).</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-exchange-alt"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Σύγχρονη φωτογραφία του Σταθμού Παλαιοφαρσάλου με τις τέσσερις αποβάθρες και την ηλεκτροκίνηση.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -672,15 +716,6 @@
                 <div class="highlight-box">
                     <p><strong>Συνέπεια:</strong> Αυτή η κίνηση υποβάθμισε τον ρόλο του μετρικού δικτύου (όπως το τμήμα Βελεστίνο–Παλαιοφάρσαλος), το οποίο έγινε όλο και πιο λειτουργικά περιφερειακό.</p>
                 </div>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-history"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Εικόνα παλαιάς ατμάμαξας (μετρικού εύρους, π.χ., Linke Hoffman) και δίπλα της σύγχρονου πετρελαιοκίνητου συρμού.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -696,15 +731,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Οριστικό Τέλος:</strong> Η γραμμή Βελεστίνο – Παλαιοφάρσαλος έπαυσε να λειτουργεί στις 28 Ιουνίου 1998/1999, με διοικητική απόφαση του ΟΣΕ, η οποία προκάλεσε έντονες αντιδράσεις.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-car"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία εγκαταλελειμμένων ξύλινων βαγονιών σε κάποιο σταθμό της γραμμής.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -726,16 +752,7 @@
                 </div>
                 
                 <div class="highlight-box">
-                    <p><strong>Συνέπεια:</strong> Αυτή η κίνηση εξασφάλισε τη σύνδεση της Δυτικής Θεσσαλίας (Τρίκαλα, Καλαμπάκα) με το εθνικό δίκτυο, αλλά άφησε το τμήμα προς τον Βόλο αποκομμένο και χωρίς λειτουργική προοπτική.</p>
-                </div>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-road"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Χάρτης που δείχνει το μετρικό δίκτυο (κόκκινο) και το νέο κανονικού εύρους (πράσινο) μετά το 2001.
-                    </div>
+                    <p><strong>Συνέπεια:</strong> Αυτή η κίνηση εξασφάλισε τη σύνδεση της Δυτικής Θεσσαλίας (Τρίκαλα, Καλαμπάκα) με το εθνικό δικτύο, αλλά άφησε το τμήμα προς τον Βόλο αποκομμένο και χωρίς λειτουργική προοπτική.</p>
                 </div>
             </div>
         </div>
@@ -752,15 +769,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Κριτική:</strong> Η γραμμή κρίθηκε «πολύ σημαντική για την οικονομία της περιοχής» και η κατάργησή της ήταν μια «αδικαιολόγητη καθυστέρηση» στην ανάπτυξη.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Διάγραμμα που συγκρίνει το μερίδιο σιδηροδρομικών μεταφορών (πολύ χαμηλό στην Ελλάδα) με διεθνή πρότυπα.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -776,15 +784,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Μουσειακή Διάσωση:</strong> Οι Σύλλογοι Φίλων του Σιδηροδρόμου τονίζουν την ανάγκη για άμεσο χαρακτηρισμό των γραμμών ως πολιτιστικής κληρονομιάς για να αποτραπεί η εκποίηση, μια προσπάθεια που είναι σε εξέλιξη.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-exclamation-triangle"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Εικόνα πινακίδας «Πωλείται» (συμβολική) σε παρακείμενο χώρο εγκαταλελειμμένης γραμμής.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -800,15 +799,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Στρατιωτικό Προηγούμενο:</strong> Σύμφωνα με ιστορικές αναλύσεις, η παλαιά επιφανειακή χάραξη μπορεί να επισκευαστεί και να επαναχρησιμοποιηθεί πολύ ευκολότερα σε περίπτωση καταστροφής, σε αντίθεση με τις σύγχρονες σήραγγες.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-flood"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία γέφυρας ή γραμμής που καταστράφηκε από τις πλημμύρες του 2023.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -824,15 +814,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Αδέσποτα Κειμήλια:</strong> Τροχαίο υλικό σημαντικής ιστορικής αξίας βρίσκεται σήμερα εγκαταλελειμμένο στους σταθμούς Βελεστίνου και Ενωτικής Παλαιοφαρσάλου, περιμένοντας τη συντήρηση και την ανάδειξή του.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-monument"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία της Linke Hoffman ή άλλης ιστορικής ατμάμαξας των ΣΘΣ.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -855,15 +836,6 @@
                     <div class="proposal-card">
                         <h3 class="proposal-title">Τοπική Εφαρμογή</h3>
                         <p>Η αξιοποίηση τμημάτων της γραμμής Παλαιοφάρσαλος – Βελεστίνο ως ποδηλατόδρομος/γραμμικό πάρκο αναβαθμίζει το περιβάλλον και ενισχύει τη βιώσιμη κινητικότητα.</p>
-                    </div>
-                </div>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-bicycle"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία γραμμικού πάρκου (Rail-Trail) με ανθρώπους να περπατούν και να κάνουν ποδήλατο, με παλιές ράγες στο πλάι.
                     </div>
                 </div>
             </div>
@@ -890,15 +862,6 @@
                         <p>Το ΕΜΠ σε συνεργασία με την Περιφέρεια Αττικής εκπονεί ερευνητικό πρόγραμμα για την αξιοποίηση εγκαταλελειμμένων γραμμών ως διαδρομές περπατήματος και ποδηλάτου.</p>
                     </div>
                 </div>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-train"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Φωτογραφία του «Μουτζούρη» (τρενάκι Πηλίου) σε λειτουργία.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -914,15 +877,6 @@
                 <p class="slide-text"><strong>Διαδρομή:</strong> Το θεματικό τρένο θα εκτελούσε το δρομολόγιο Βόλος – Λάρισα – Παλαιοφάρσαλος – Καλαμπάκα (χρησιμοποιώντας το ενεργό, κανονικού εύρους, δίκτυο).</p>
                 
                 <p class="slide-text"><strong>Σημασία:</strong> Μια τέτοια δράση αναδεικνύει την τουριστική αξία της Θεσσαλίας και ενισχύει την εικόνα του σιδηροδρόμου ως πολιτιστικό αγαθό.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-globe-europe"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Σχέδιο (rendering) πολυτελούς τουριστικού συρμού με φόντο τα Μετέωρα.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -938,15 +892,6 @@
                 </div>
                 
                 <p class="slide-text"><strong>Συνέργειες:</strong> Απαιτείται συνεργασία μεταξύ Δήμων (όπως Βόλου, Καρδίτσας, Λάρισας) και ΜΚΟ/Συλλόγων Φίλων του Σιδηροδρόμου για τη δημιουργία φορέων διαχείρισης των ανενεργών διαδρόμων.</p>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Λογότυπα ή σύμβολα των εμπλεκόμενων φορέων (ΟΣΕ, ΓΑΙΑΟΣΕ, Δήμοι, Σύλλογοι) που δείχνουν τη συνεργασία.
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -979,15 +924,6 @@
                 <div class="highlight-box">
                     <p><strong>Τελική Έκκληση:</strong> Η Θεσσαλία έχει την ευκαιρία να μετατρέψει την εγκαταλελειμμένη υποδομή από ένα βάρος του παρελθόντος σε έναν πολύτιμο πόρο για τη βιώσιμη ανάπτυξη του μέλλοντος.</p>
                 </div>
-                
-                <div class="visual-material">
-                    <div class="visual-icon">
-                        <i class="fas fa-infinity"></i>
-                    </div>
-                    <div class="visual-text">
-                        <strong>Προτεινόμενο Οπτικό Υλικό:</strong> Εικόνα με το λογότυπο της παρουσίασης ή μια σύνθεση που να συνδυάζει την ιστορική και τη σύγχρονη χρήση (π.χ. τρένο και ποδήλατο).
-                    </div>
-                </div>
             </div>
         </div>
         
@@ -1014,6 +950,9 @@
             const nextBtn = document.getElementById('next-btn');
             const currentSlideElement = document.getElementById('current-slide');
             const totalSlidesElement = document.getElementById('total-slides');
+            const imageModal = document.getElementById('imageModal');
+            const fullImage = document.getElementById('fullImage');
+            const closeModal = imageModal.querySelector('.close-btn');
             
             let currentSlideIndex = 0;
             const totalSlides = slides.length;
@@ -1068,11 +1007,11 @@
                 } else if (e.key === '0') {
                     // Μεταβαίνει στη 10η διαφάνεια με το πλήκτρο 0
                     goToSlide(9);
+                } else if (e.key === 'Escape') {
+                    // Κλείσιμο modal με Escape
+                    imageModal.classList.remove('active');
                 }
             });
-            
-            // Εμφάνιση της πρώτης διαφάνειας
-            updateCurrentSlide();
             
             // Δυνατότητα swipe για κινητές συσκευές
             let touchStartX = 0;
@@ -1101,6 +1040,32 @@
                     }
                 }
             }
+            
+            // Λειτουργικότητα για thumbnails
+            document.addEventListener('click', function(e) {
+                // Άνοιγμα modal όταν κλικάρουμε σε thumbnail
+                if (e.target.classList.contains('thumbnail')) {
+                    const fullSrc = e.target.getAttribute('data-full');
+                    fullImage.src = fullSrc;
+                    imageModal.classList.add('active');
+                    e.preventDefault();
+                }
+            });
+            
+            // Κλείσιμο modal με το κουμπί X
+            closeModal.addEventListener('click', function() {
+                imageModal.classList.remove('active');
+            });
+            
+            // Κλείσιμο modal με κλικ έξω από την εικόνα
+            imageModal.addEventListener('click', function(e) {
+                if (e.target === imageModal || e.target === fullImage) {
+                    imageModal.classList.remove('active');
+                }
+            });
+            
+            // Εμφάνιση της πρώτης διαφάνειας
+            updateCurrentSlide();
         });
     </script>
 </body>
