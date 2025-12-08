@@ -112,12 +112,12 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 100px;
+            height: 80px;
             background: rgba(10, 25, 49, 0.95);
             z-index: 1000;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: center;
             padding: 10px 2rem;
             border-bottom: 3px solid #ffc947;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
@@ -150,19 +150,10 @@
             border-left: 2px solid #ffc947;
         }
         
-        .header-subtitle {
-            font-size: 0.9rem;
-            color: #a8d8ea;
-            margin-top: 5px;
-            font-weight: 300;
-            padding-bottom: 5px;
-            width: 100%;
-        }
-        
         .slide {
             position: relative;
             width: 100%;
-            min-height: calc(100vh - 100px);
+            min-height: calc(100vh - 80px);
             display: none;
             flex-direction: column;
             justify-content: flex-start;
@@ -366,7 +357,7 @@
         
         .slide-number {
             position: fixed;
-            top: 110px;
+            top: 90px;
             left: 2rem;
             z-index: 100;
             font-size: 1rem;
@@ -477,21 +468,16 @@
         /* 1. Βελτίωση για κινητά σε landscape */
         @media (max-width: 896px) and (orientation: landscape) {
             .presentation-header {
-                height: 70px;
+                height: 60px;
                 padding: 5px 1rem;
             }
             
             .presentation-container {
-                padding-top: 70px;
+                padding-top: 60px;
             }
             
             .header-title {
                 font-size: 0.9rem;
-            }
-            
-            .header-subtitle {
-                font-size: 0.8rem;
-                margin-top: 3px;
             }
             
             .slide-content {
@@ -525,7 +511,7 @@
             }
             
             .slide-number {
-                top: 80px;
+                top: 70px;
                 left: 1rem;
                 font-size: 0.9rem;
             }
@@ -541,6 +527,16 @@
             
             .page-subtitle {
                 font-size: 1.3rem;
+            }
+            
+            /* Βελτίωση για διαφάνεια 16 - οριζόντιες κάρτες */
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .proposal-card {
+                margin-bottom: 1rem;
             }
         }
         
@@ -577,11 +573,11 @@
         /* 3. Βελτίωση για tablets σε landscape */
         @media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
             .presentation-header {
-                height: 90px;
+                height: 70px;
             }
             
             .presentation-container {
-                padding-top: 90px;
+                padding-top: 70px;
             }
             
             .slide-content {
@@ -599,7 +595,8 @@
             }
             
             .three-column {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
             }
             
             .thumbnail {
@@ -682,11 +679,11 @@
         /* 6. Βελτίωση για πολύ μικρές οθόνες */
         @media (max-width: 360px) {
             .presentation-header {
-                height: 85px;
+                height: 70px;
             }
             
             .presentation-container {
-                padding-top: 85px;
+                padding-top: 70px;
             }
             
             .slide-content {
@@ -732,6 +729,11 @@
                 padding: 1rem 2rem;
                 font-size: 1.1rem;
             }
+            
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
         }
         
         /* 7. Βελτίωση για μεσαίες οθόνες (laptops) */
@@ -743,6 +745,11 @@
             .thumbnail {
                 width: 110px;
                 height: 110px;
+            }
+            
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
             }
         }
         
@@ -762,28 +769,24 @@
             .presentation-header {
                 flex-direction: row;
                 align-items: center;
-                height: 70px;
+                height: 60px;
             }
             
             .header-main {
                 flex: 1;
             }
             
-            .header-subtitle {
-                margin-top: 0;
-                margin-left: 2rem;
-                width: auto;
-                border-bottom: none;
-                border-left: 2px solid rgba(255, 201, 71, 0.2);
-                padding-left: 1rem;
-            }
-            
             .presentation-container {
-                padding-top: 70px;
+                padding-top: 60px;
             }
             
             .slide-number {
-                top: 80px;
+                top: 70px;
+            }
+            
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 1rem;
             }
         }
         
@@ -843,14 +846,26 @@
             }
         }
         
+        /* 13. Ειδική ρύθμιση για διαφάνεια 16 - οριζόντιες κάρτες σε μικρές οθόνες */
+        @media (max-width: 1200px) {
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .proposal-card {
+                margin-bottom: 1rem;
+            }
+        }
+        
         @media (max-width: 768px) {
             .presentation-header {
-                height: 90px;
+                height: 70px;
                 padding: 10px 1rem;
             }
             
             .presentation-container {
-                padding-top: 90px;
+                padding-top: 70px;
             }
             
             .header-title {
@@ -861,10 +876,6 @@
             .municipality-text {
                 font-size: 0.7rem;
                 padding: 4px 8px;
-            }
-            
-            .header-subtitle {
-                font-size: 0.9rem;
             }
             
             .slide-content {
@@ -898,7 +909,7 @@
             }
             
             .slide-number {
-                top: 100px;
+                top: 80px;
                 left: 1rem;
                 font-size: 0.9rem;
             }
@@ -923,15 +934,20 @@
             .page-subtitle {
                 font-size: 1.5rem;
             }
+            
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
         }
         
         @media (max-width: 480px) {
             .presentation-header {
-                height: 80px;
+                height: 60px;
             }
             
             .presentation-container {
-                padding-top: 80px;
+                padding-top: 60px;
             }
             
             .header-main {
@@ -949,10 +965,6 @@
                 align-self: flex-end;
                 font-size: 0.65rem;
                 margin-top: -20px;
-            }
-            
-            .header-subtitle {
-                font-size: 0.8rem;
             }
             
             .thumbnail {
@@ -975,6 +987,11 @@
             .start-btn, .restart-btn {
                 padding: 0.8rem 1.8rem;
                 font-size: 1.1rem;
+            }
+            
+            .three-column {
+                grid-template-columns: 1fr;
+                gap: 1rem;
             }
         }
     </style>
@@ -1011,9 +1028,6 @@
             <div class="municipality-text">
                 ΔΗΜΟΣ ΦΑΡΣΑΛΩΝ 2025
             </div>
-        </div>
-        <div class="header-subtitle">
-            Μια ιστορία 140 χρόνων - Από το Μετρικό Δίκτυο στη Βιώσιμη Αξιοποίηση
         </div>
     </header>
 
